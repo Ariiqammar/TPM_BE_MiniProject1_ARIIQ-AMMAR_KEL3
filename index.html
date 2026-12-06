@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoltPoint - EV Charging Monitor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>VoltPoint</h1>
+        <p>EV Charging Station Monitor</p>
+    </header>
+
+    <main>
+        <section class="summary">
+            <div class="summary-box">
+                <h3>Total Stations</h3>
+                <p id="total-stations">5</p>
+            </div>
+
+            <div class="summary-box">
+                <h3>Charging</h3>
+                <p id="total-charging">0</p>
+            </div>
+
+            <div class="summary-box">
+                <h3>Available</h3>
+                <p id="total-available">5</p>
+            </div>
+
+            <div class="summary-box">
+                <h3>Completed</h3>
+                <p id="total-completed">0</p>
+            </div>
+        </section>
+
+        <section class="stations-section">
+            <h2>Charging Stations</h2>
+            <div id="station-list" class="station-list"></div>
+        </section>
+
+        <section class="form-section">
+            <h2 id="form-title">Add Charging Session</h2>
+
+            <form id="session-form">
+                <label for="station">Select Station</label>
+                <select id="station" required>
+                    <option value="">Choose station</option>
+                </select>
+
+                <label for="owner">Customer Name</label>
+                <input type="text" id="owner" placeholder="Enter customer name" required>
+
+                <label for="plate">Vehicle Plate Number</label>
+                <input type="text" id="plate" placeholder="Example: D 1234 ABC" required>
+
+                <label for="battery-start">Starting Battery (%)</label>
+                <input type="number" id="battery-start" min="0" max="99" required>
+
+                <label for="battery-target">Target Battery (%)</label>
+                <input type="number" id="battery-target" min="1" max="100" required>
+
+                <label for="status">Session Status</label>
+                <select id="status" required>
+                    <option value="Charging">Charging</option>
+                    <option value="Completed">Completed</option>
+                </select>
+
+                <div class="form-buttons">
+                    <button type="submit" id="save-button">Add Session</button>
+                    <button type="button" id="cancel-button">Cancel</button>
+                </div>
+            </form>
+
+            <p id="message"></p>
+        </section>
+
+        <section class="sessions-section">
+            <h2>Charging Sessions</h2>
+
+            <div class="tools">
+                <input type="text" id="search" placeholder="Search customer or plate number">
+
+                <select id="filter">
+                    <option value="All">All Status</option>
+                    <option value="Charging">Charging</option>
+                    <option value="Completed">Completed</option>
+                </select>
+            </div>
+
+            <div id="session-list"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>VoltPoint EV Charging Monitor</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
